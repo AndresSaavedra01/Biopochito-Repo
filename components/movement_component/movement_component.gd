@@ -2,11 +2,11 @@ extends Node
 class_name  MovementComponent
 @export var character : CharacterBody3D
 @export var visual_node: Node3D
-@export var max_velocity := 20.0
-@export var acceleration := 10.0
-@export var deceleration := 20.0
+@export var max_velocity := 10.0
+@export var acceleration := 28.0
+@export var deceleration := 28.0
 @export var gravity := 9.8
-@export var jump_force := 15.0
+@export var jump_force := 5.0
 @export var rotation_speed := 12.0
 var is_moving := false
 

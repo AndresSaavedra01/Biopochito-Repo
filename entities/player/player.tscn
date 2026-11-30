@@ -20,6 +20,7 @@ size = Vector3(0.5991821, 0.23876953, 0.59277344)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jc0kb"]
 
 [node name="Player" type="CharacterBody3D" unique_id=664285927 node_paths=PackedStringArray("move_component", "input_component")]
+collision_layer = 2
 script = ExtResource("1_symyc")
 move_component = NodePath("MovementComponent")
 input_component = NodePath("InputHandlerComponent")
@@ -32,10 +33,6 @@ mesh = SubResource("CapsuleMesh_d6w4w")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="body" unique_id=935974295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0066833496, 0.5835032, -0.27632403)
 mesh = SubResource("BoxMesh_d6w4w")
-
-[node name="RayCast3D" type="RayCast3D" parent="body" unique_id=971554146]
-transform = Transform3D(5.14, 0, 0, 0, 5.14, 0, 0, 0, 5.14, 0, 0, 0)
-target_position = Vector3(0, -20.57, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1644458842]
 shape = SubResource("CapsuleShape3D_jc0kb")
