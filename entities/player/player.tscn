@@ -47,4 +47,5 @@ character = NodePath("..")
 visual_node = NodePath("../body")
 metadata/_custom_type_script = "uid://drqguwo23384i"
 
+[connection signal="dash_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_dash_pressed"]
 [connection signal="jump_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_jump_pressed"]

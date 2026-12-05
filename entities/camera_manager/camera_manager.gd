@@ -3,11 +3,12 @@ class_name CameraManager
 @export var target : CharacterBody3D
 @export var mouse_sensitivity := 0.06
 @export var height_margen := 0.1
+@export var smooth_speed := 10.0
 @onready var spring_arm := $SpringArm3D
 @onready var camera_3d := $SpringArm3D/Camera3D
 var h_rotation := 0.0
 var v_rotation := 0.0
-var min_vertical_rotation := -45.0
+var min_vertical_rotation := -60.0
 var max_vertical_rotation := 55.0
 
 func _ready() -> void:
@@ -20,10 +21,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if target:
-		global_position.x = lerp(global_position.x, target.global_position.x, 0.1)
-		global_position.z = lerp(global_position.z, target.global_position.z, 0.1)
+		var weight := 1.0 - exp(-smooth_speed * delta)
+		global_position.x = lerp(global_position.x, target.global_position.x, weight) 
+		global_position.z = lerp(global_position.z, target.global_position.z, weight)
 		if target.is_on_floor():
-			global_position.y = lerp(global_position.y + height_margen, target.global_position.y, 0.1)
+			global_position.y = lerp(global_position.y + height_margen, target.global_position.y, weight)
 
 func _camera_rotation(mouse_vector: Vector2) -> void:
 	h_rotation -= mouse_vector.x * mouse_sensitivity

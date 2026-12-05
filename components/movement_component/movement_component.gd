@@ -12,20 +12,24 @@ var is_moving := false
 
 
 func move_in_direction(vector: Vector2, delta: float) -> void:
-	if !character: return
+	if !character:
+		return
 	
-	var direction := vector.normalized()
-	
-	is_moving = direction != Vector2.ZERO
+	var direction := Vector3(vector.x, 0.0, vector.y)
+	is_moving = direction !=  Vector3.ZERO
+	var target_velocity := Vector3.ZERO
+	var horizontal_velocity := Vector3(character.velocity.x, 0.0, character.velocity.z)
 	
 	if is_moving:
-		character.velocity.x = move_toward(character.velocity.x, direction.x * max_velocity, acceleration * delta)
-		character.velocity.z = move_toward(character.velocity.z, direction.y * max_velocity, acceleration * delta)
-		rotate_visual_node(direction, delta)
+		direction = direction.normalized()
+		target_velocity = direction * max_velocity
+		rotate_visual_node(vector, delta)
+		horizontal_velocity = horizontal_velocity.move_toward(target_velocity, acceleration * delta)
 	else:
-		character.velocity.x = move_toward(character.velocity.x, 0.0, deceleration * delta)
-		character.velocity.z = move_toward(character.velocity.z, 0.0, deceleration * delta)
+		horizontal_velocity = horizontal_velocity.move_toward(target_velocity, deceleration * delta)
 	
+	character.velocity.x = horizontal_velocity.x
+	character.velocity.z = horizontal_velocity.z
 
 func apply_gravity(delta: float) -> void:
 	if character and not character.is_on_floor():

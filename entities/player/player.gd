@@ -19,3 +19,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_input_handler_component_jump_pressed() -> void:
 	move_component.jump()
+
+
+func _on_input_handler_component_dash_pressed() -> void:
+	pass # Replace with function body.
