@@ -22,4 +22,4 @@ func _on_input_handler_component_jump_pressed() -> void:
 
 
 func _on_input_handler_component_dash_pressed() -> void:
-	pass # Replace with function body.
+	move_component.dash()

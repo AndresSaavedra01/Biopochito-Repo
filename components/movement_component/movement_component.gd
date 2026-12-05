@@ -7,9 +7,17 @@ class_name  MovementComponent
 @export var deceleration := 28.0
 @export var gravity := 9.8
 @export var jump_force := 5.0
+@export var dash_velocity := 20.0
+@export var dash_time := 0.5
 @export var rotation_speed := 12.0
+var timer: Timer = Timer.new()
 var is_moving := false
+var can_dash := true
 
+func  _ready() -> void:
+	add_child(timer)
+	timer.one_shot = true
+	timer.timeout.connect(_end_dash)
 
 func move_in_direction(vector: Vector2, delta: float) -> void:
 	if !character:
@@ -40,6 +48,17 @@ func apply_gravity(delta: float) -> void:
 func jump() -> void:
 	if character and character.is_on_floor():
 		character.velocity.y = jump_force
+
+func dash() -> void:
+	if !visual_node or !can_dash or !character.is_on_floor():
+		return
+	var direction = -visual_node.basis.z
+	timer.start(dash_time)
+	character.velocity = direction.normalized() * dash_velocity
+	can_dash = false
+
+func _end_dash():
+	can_dash =  true
 
 func rotate_visual_node(diretion: Vector2, delta: float) -> void:
 	var target_angle := atan2(-diretion.x, -diretion.y)
