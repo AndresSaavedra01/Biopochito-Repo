@@ -36,12 +36,24 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8275452, 2.0529509, 1.0818329)
 camera_manager = NodePath("../CameraManager")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=379432923]
+[node name="CameraManager" parent="." unique_id=1702398661 node_paths=PackedStringArray("target") instance=ExtResource("3_3wv3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6708909, 5.1729918)
+target = NodePath("../Player")
+
+[node name="Objects" type="Node3D" parent="." unique_id=2074555644]
+
+[node name="Floor" type="CSGBox3D" parent="Objects" unique_id=379432923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8275452, -4.9190674, 1.0818329)
 use_collision = true
 size = Vector3(257.22424, 10.026611, 254.64603)
 material = SubResource("StandardMaterial3D_d6w4w")
 
-[node name="CameraManager" parent="." unique_id=1702398661 node_paths=PackedStringArray("target") instance=ExtResource("3_3wv3p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6708909, 5.1729918)
-target = NodePath("../Player")
+[node name="CSGBox3D3" type="CSGBox3D" parent="Objects" unique_id=844799808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7847776, 0.12627077, -6.6146183)
+use_collision = true
+size = Vector3(6.5145264, 2.860138, 4.1206055)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Objects" unique_id=983865008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.154863, 1.4117708, -1.5603027)
+use_collision = true
+size = Vector3(6.5145264, 2.4450989, 4.1206055)

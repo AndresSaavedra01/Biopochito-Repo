@@ -33,7 +33,7 @@ extends CharacterBody3D
 
 
 ## Referencia al nodo que representa visualmente el cuerpo del personaje.
-@onready var body: Node3D = $body
+@onready var body: ModelTest = $model_test
 
 
 ## Inicializa la entidad Player y establece las conexiones entre sus componentes.
@@ -79,15 +79,45 @@ func _physics_process(delta: float) -> void:
 	
 	move_component.apply_gravity(delta)
 	move_component.move_in_direction(input_direction, delta)
+	control_animations()
+	bufferers_handler()
 	move_and_slide()
 
+
+func control_animations() -> void:
+	if move_component.is_moving:
+		body.play_run()
+	else :
+		body.play_idle()
+	
+	if velocity.y > 0:
+		body.play_jump()
+	elif !is_on_floor() :
+		body.play_fall()
+
+func bufferers_handler():
+	if input_component.has_buffered_input("jump") and is_on_floor() and !body.in_animation:
+		move_component.jump()
+		input_component.consume_buffer("jump")
+	
+	if input_component.has_buffered_input("dash") and is_on_floor() and !body.in_animation:
+		move_component.dash()
+		body.play_roll()
+		input_component.consume_buffer("dash")
+	
+	if input_component.has_buffered_input("attack") and !body.in_animation:
+		body.play_meele_attack()
+		input_component.consume_buffer("attack")
+	
 
 ## Gestiona la acción de salto del jugador.
 ##
 ## Este método está conectado a la señal jump_pressed de InputHandlerComponent.
 ## Cuando se emite dicha señal, delega la ejecución del salto a MovementComponent.
 func _on_input_handler_component_jump_pressed() -> void:
-	move_component.jump()
+	input_component.buffer_input("jump")
+
+
 
 
 ## Gestiona la acción de dash del jugador.
@@ -95,4 +125,7 @@ func _on_input_handler_component_jump_pressed() -> void:
 ## Este método está conectado a la señal dash_pressed de InputHandlerComponent.
 ## Cuando se emite dicha señal, delega la ejecución del dash a MovementComponent.
 func _on_input_handler_component_dash_pressed() -> void:
-	move_component.dash()
+	input_component.buffer_input("dash")
+
+func _on_input_handler_component_attack_pressed() -> void:
+	input_component.buffer_input("attack")

@@ -12,12 +12,45 @@ class_name InputHandlerComponent
 ## Indica si el componente de entrada está habilitado.
 @export var is_enable := true
 
+@export var input_buffer_durations: Dictionary = {
+	"jump": 0.2,
+	"dash": 0.2,
+	"attack": 0.2
+}
+var flag := true
 
 ## Señal emitida cuando el jugador presiona la acción de salto.
 signal jump_pressed
 
 ## Señal emitida cuando el jugador presiona la acción de dash.
 signal dash_pressed
+
+signal attack_pressed
+
+var input_buffers: Dictionary = {}
+
+func _ready() -> void:
+	for action in input_buffer_durations:
+		input_buffers[action] = 0.0
+
+
+func buffer_input(action: String) -> void:
+	if input_buffers.has(action):
+		input_buffers[action] = input_buffer_durations[action]
+
+func has_buffered_input(action: String) -> bool:
+	return input_buffers.get(action, 0.0) > 0.0
+
+func consume_buffer(action: String) -> void:
+	if input_buffers.has(action):
+		input_buffers[action] = 0.0
+
+func _physics_process(delta: float) -> void:
+	for action in input_buffers:
+		if input_buffers[action] > 0.0:
+			input_buffers[action] = maxf(
+			input_buffers[action] - delta,
+			0.0)
 
 
 ## Procesa los eventos de entrada que no han sido manejados por otros nodos.
@@ -27,11 +60,17 @@ signal dash_pressed
 ##
 ## @param event: Evento de entrada recibido por el sistema de Godot.
 func _unhandled_input(event: InputEvent) -> void:
+	if !is_enable:
+		return
+	
 	if event.is_action_pressed("jump"):
 		jump_pressed.emit()
+	
 	elif event.is_action_pressed("dash"):
 		dash_pressed.emit()
 
+	elif event.is_action_pressed("attack"):
+		attack_pressed.emit()
 
 ## Obtiene el vector de movimiento a partir de las acciones de entrada del jugador.
 ##
@@ -46,9 +85,14 @@ func _unhandled_input(event: InputEvent) -> void:
 ##
 ## @return Vector2: Vector de dirección de movimiento del jugador.
 func get_movement_vector() -> Vector2:
+	if !is_enable:
+		return Vector2.ZERO
+	
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	return input
 
+func set_coyote_time():
+	pass
 
 ## Obtiene el vector de movimiento relativo a la orientación de una cámara.
 ##
@@ -64,6 +108,9 @@ func get_movement_vector() -> Vector2:
 ##
 ## @return Vector2: Dirección horizontal de movimiento relativa a la cámara.
 func get_movement_vector_with_camera(camera_basis: Basis) -> Vector2:
+	if !is_enable:
+		return Vector2.ZERO
+	
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var forward := -camera_basis.z.normalized()
 	var right := camera_basis.x.normalized()

@@ -122,7 +122,7 @@ func apply_gravity(delta: float) -> void:
 ## Comprueba que el personaje se encuentre en el suelo antes de aplicar
 ## la fuerza vertical definida en jump_force.
 func jump() -> void:
-	if character and character.is_on_floor():
+	if character:
 		character.velocity.y = jump_force
 
 
