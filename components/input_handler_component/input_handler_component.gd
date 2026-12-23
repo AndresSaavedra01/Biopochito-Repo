@@ -1,4 +1,3 @@
-
 ## Componente encargado de gestionar la entrada del jugador.
 ##
 ## Captura las acciones de salto y dash mediante eventos de entrada y emite
@@ -9,7 +8,6 @@ extends Node
 class_name InputHandlerComponent
 
 
-## Indica si el componente de entrada está habilitado.
 @export var is_enable := true
 
 @export var input_buffer_durations: Dictionary = {
@@ -17,12 +15,9 @@ class_name InputHandlerComponent
 	"dash": 0.2,
 	"attack": 0.2
 }
-var flag := true
 
-## Señal emitida cuando el jugador presiona la acción de salto.
 signal jump_pressed
 
-## Señal emitida cuando el jugador presiona la acción de dash.
 signal dash_pressed
 
 signal attack_pressed
@@ -53,12 +48,6 @@ func _physics_process(delta: float) -> void:
 			0.0)
 
 
-## Procesa los eventos de entrada que no han sido manejados por otros nodos.
-##
-## Comprueba si el jugador ha presionado las acciones de salto o dash
-## y emite la señal correspondiente para notificar a los componentes suscritos.
-##
-## @param event: Evento de entrada recibido por el sistema de Godot.
 func _unhandled_input(event: InputEvent) -> void:
 	if !is_enable:
 		return
@@ -72,18 +61,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("attack"):
 		attack_pressed.emit()
 
-## Obtiene el vector de movimiento a partir de las acciones de entrada del jugador.
-##
-## Utiliza Input.get_vector() para combinar las acciones de movimiento
-## horizontal y vertical en un Vector2 normalizado.
-##
-## Las acciones utilizadas son:
-## - move_left: Movimiento hacia la izquierda.
-## - move_right: Movimiento hacia la derecha.
-## - move_forward: Movimiento hacia adelante.
-## - move_back: Movimiento hacia atrás.
-##
-## @return Vector2: Vector de dirección de movimiento del jugador.
 func get_movement_vector() -> Vector2:
 	if !is_enable:
 		return Vector2.ZERO
@@ -94,19 +71,7 @@ func get_movement_vector() -> Vector2:
 func set_coyote_time():
 	pass
 
-## Obtiene el vector de movimiento relativo a la orientación de una cámara.
-##
-## Convierte las entradas del jugador en una dirección 3D tomando como referencia
-## los vectores forward y right de la cámara.
-## Posteriormente normaliza la dirección y devuelve sus componentes horizontales
-## en un Vector2.
-##
-## Esto permite que el personaje se mueva en función de la orientación de la cámara,
-## independientemente de la rotación del mundo.
-##
-## @param camera_basis: Basis que representa la orientación de la cámara.
-##
-## @return Vector2: Dirección horizontal de movimiento relativa a la cámara.
+
 func get_movement_vector_with_camera(camera_basis: Basis) -> Vector2:
 	if !is_enable:
 		return Vector2.ZERO

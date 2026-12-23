@@ -2,6 +2,7 @@ extends Node3D
 class_name ModelTest
 @onready var animation_tree: AnimationTree = $AnimationTree
 var state_machine : AnimationNodeStateMachinePlayback
+var current_animation := "none"
 var in_animation := false
 
 
@@ -34,10 +35,13 @@ func play_roll() -> void:
 
 
 
+func is_current_animation(name_animation: String) -> bool:
+	return name_animation == current_animation  
 
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+	current_animation = "none"
 	in_animation =  false
 
-
 func _on_animation_tree_animation_started(anim_name: StringName) -> void:
+	current_animation = anim_name
 	in_animation =  true
