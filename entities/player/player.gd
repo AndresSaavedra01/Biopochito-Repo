@@ -79,6 +79,7 @@ func bufferers_handler():
 		body.play_meele_attack()
 		input_component.consume_buffer("attack")
 	
+	
 
 func _on_input_handler_component_jump_pressed() -> void:
 	input_component.buffer_input("jump")
@@ -88,3 +89,20 @@ func _on_input_handler_component_dash_pressed() -> void:
 
 func _on_input_handler_component_attack_pressed() -> void:
 	input_component.buffer_input("attack")
+
+func _on_input_handler_component_aim_pressed() -> void:
+	if !body.in_animation:
+		body.play_aim(true)
+
+func _on_input_handler_component_aim_released() -> void:
+	body.play_aim(false)
+	body.play_range_attack(false)
+
+
+func _on_input_handler_component_shoot_pressed() -> void:
+	if !body.in_animation:
+		body.play_range_attack(true)
+
+
+func _on_input_handler_component_shoot_released() -> void:
+	body.play_range_attack(false)

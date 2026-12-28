@@ -3,6 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dxotnjd302vc3" path="res://assets/textures/icon.svg" id="1_86d4f"]
 [ext_resource type="PackedScene" uid="uid://c4c8u5jewmfio" path="res://entities/player/player.tscn" id="1_w20ko"]
 [ext_resource type="PackedScene" uid="uid://dc6miajlyvqi5" path="res://entities/camera_manager/camera_manager.tscn" id="3_3wv3p"]
+[ext_resource type="PackedScene" uid="uid://cxevtf5jt308" path="res://entities/enemy/enemy.tscn" id="4_timdk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6w4w"]
+albedo_texture = ExtResource("1_86d4f")
+uv1_scale = Vector3(17.74, 17.74, 17.74)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w20ko"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,11 +21,25 @@ background_mode = 2
 sky = SubResource("Sky_3wv3p")
 glow_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6w4w"]
-albedo_texture = ExtResource("1_86d4f")
-uv1_scale = Vector3(17.74, 17.74, 17.74)
-
 [node name="TestLevel" type="Node3D" unique_id=988081819]
+
+[node name="Objects" type="Node3D" parent="." unique_id=2074555644]
+
+[node name="Floor" type="CSGBox3D" parent="Objects" unique_id=379432923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8275452, -4.9190674, 1.0818329)
+use_collision = true
+size = Vector3(257.22424, 10.026611, 254.64603)
+material = SubResource("StandardMaterial3D_d6w4w")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Objects" unique_id=844799808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7847776, 0.12627077, -6.6146183)
+use_collision = true
+size = Vector3(6.5145264, 2.860138, 4.1206055)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Objects" unique_id=983865008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.154863, 1.4117708, -1.5603027)
+use_collision = true
+size = Vector3(6.5145264, 2.4450989, 4.1206055)
 
 [node name="Enviroment" type="Node3D" parent="." unique_id=498709811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8275452, 3.0102649, 8.485788)
@@ -40,20 +59,5 @@ camera_manager = NodePath("../CameraManager")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6708909, 5.1729918)
 target = NodePath("../Player")
 
-[node name="Objects" type="Node3D" parent="." unique_id=2074555644]
-
-[node name="Floor" type="CSGBox3D" parent="Objects" unique_id=379432923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8275452, -4.9190674, 1.0818329)
-use_collision = true
-size = Vector3(257.22424, 10.026611, 254.64603)
-material = SubResource("StandardMaterial3D_d6w4w")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Objects" unique_id=844799808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7847776, 0.12627077, -6.6146183)
-use_collision = true
-size = Vector3(6.5145264, 2.860138, 4.1206055)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Objects" unique_id=983865008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.154863, 1.4117708, -1.5603027)
-use_collision = true
-size = Vector3(6.5145264, 2.4450989, 4.1206055)
+[node name="Enemy" parent="." unique_id=869933675 instance=ExtResource("4_timdk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4171495, 0)

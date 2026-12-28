@@ -35,6 +35,10 @@ visual_node = NodePath("../model_test")
 dash_velocity = 25.0
 metadata/_custom_type_script = "uid://drqguwo23384i"
 
+[connection signal="aim_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_aim_pressed"]
+[connection signal="aim_released" from="InputHandlerComponent" to="." method="_on_input_handler_component_aim_released"]
 [connection signal="attack_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_attack_pressed"]
 [connection signal="dash_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_dash_pressed"]
 [connection signal="jump_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_jump_pressed"]
+[connection signal="shoot_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_shoot_pressed"]
+[connection signal="shoot_released" from="InputHandlerComponent" to="." method="_on_input_handler_component_shoot_released"]

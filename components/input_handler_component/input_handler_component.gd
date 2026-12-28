@@ -7,13 +7,13 @@
 extends Node
 class_name InputHandlerComponent
 
-
 @export var is_enable := true
 
 @export var input_buffer_durations: Dictionary = {
 	"jump": 0.2,
 	"dash": 0.2,
-	"attack": 0.2
+	"attack": 0.2,
+	"aim" : 0.2,
 }
 
 signal jump_pressed
@@ -22,7 +22,17 @@ signal dash_pressed
 
 signal attack_pressed
 
+signal aim_pressed
+
+signal aim_released
+
+signal shoot_pressed
+
+signal shoot_released
+
 var input_buffers: Dictionary = {}
+
+var in_aim := false
 
 func _ready() -> void:
 	for action in input_buffer_durations:
@@ -59,7 +69,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		dash_pressed.emit()
 
 	elif event.is_action_pressed("attack"):
-		attack_pressed.emit()
+		if in_aim:
+			shoot_pressed.emit()
+		else: 
+			attack_pressed.emit()
+	
+	elif event.is_action_released("attack") and in_aim:
+		shoot_released.emit()
+	
+	elif event.is_action_pressed("aim"):
+		aim_pressed.emit()
+		in_aim = true
+	elif event.is_action_released("aim"):
+		aim_released.emit()
+		in_aim = false
 
 func get_movement_vector() -> Vector2:
 	if !is_enable:
