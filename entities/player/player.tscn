@@ -7,7 +7,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jc0kb"]
 
-[node name="Player" type="CharacterBody3D" unique_id=664285927 node_paths=PackedStringArray("move_component", "input_component")]
+[node name="Player" type="CharacterBody3D" unique_id=664285927 node_paths=PackedStringArray("move_component", "input_component") groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_symyc")
 move_component = NodePath("MovementComponent")

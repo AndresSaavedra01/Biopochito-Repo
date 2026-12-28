@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dahowqvvqlmon"]
+
+[ext_resource type="PackedScene" uid="uid://bqdcscxewv36t" path="res://assets/models/enemy_model_test/enemy_model.glb" id="1_p4lyy"]
+[ext_resource type="Script" uid="uid://dwmiyy18x648i" path="res://assets/models/enemy_model_test/enemy_model.gd" id="2_bvlm5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgse5"]
+albedo_color = Color(0.5921569, 0.654902, 0.5176471, 1)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2paa5"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_o2bas"]
+sync = true
+fadein_time = 0.1
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3g6f3"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_66uyf"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g7mu2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ndmkk"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g82nb"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_j30m4"]
+states/idle/node = SubResource("AnimationNodeAnimation_3g6f3")
+states/idle/position = Vector2(378, 80)
+states/run/node = SubResource("AnimationNodeAnimation_66uyf")
+states/run/position = Vector2(507, 80)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_g7mu2"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_ndmkk"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_g82nb")]
+graph_offset = Vector2(-49, -35)
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d6w4w"]
+graph_offset = Vector2(-511.67932, 41.21959)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_j30m4")
+nodes/StateMachine/position = Vector2(-280, 120)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_o2bas")
+nodes/OneShot/position = Vector2(100, 120)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_2paa5")
+nodes/Animation/position = Vector2(-180, 360)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"StateMachine", &"OneShot", 1, &"Animation"]
+
+[node name="enemy_model" unique_id=225531626 instance=ExtResource("1_p4lyy")]
+script = ExtResource("2_bvlm5")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1961733742) index="0" unique_id=191046172]
+bones/0/position = Vector3(-6.3474453e-10, 0.5051251, -2.1939639e-10)
+bones/0/rotation = Quaternion(-8.618127e-09, 0.9803714, 0.19715975, -4.2853394e-08)
+bones/0/scale = Vector3(1, 0.96980006, 0.99478424)
+bones/1/rotation = Quaternion(0.27957347, 1.0789509e-07, 5.5858493e-08, 0.9601243)
+bones/4/rotation = Quaternion(0.90126866, 1.2417884e-07, 3.371082e-07, 0.43326065)
+bones/5/position = Vector3(6.4421326e-09, 0.51918525, -1.05066e-09)
+bones/5/rotation = Quaternion(0.5367857, 0.4602838, 0.53678566, -0.46028376)
+bones/5/scale = Vector3(1, 0.99919015, 0.9652096)
+bones/6/rotation = Quaternion(-0.6507544, 0.12351296, 0.14161761, 0.73566824)
+bones/7/rotation = Quaternion(0.020776207, 0.0031862, -0.3761581, 0.92631716)
+bones/7/scale = Vector3(1, 0.9999999, 0.9999998)
+bones/8/rotation = Quaternion(-0.00086209225, 0.0015419757, 0.7407402, 0.6717894)
+bones/9/position = Vector3(-6.4421326e-09, 0.51918525, -1.05066e-09)
+bones/9/rotation = Quaternion(0.5367857, -0.4602838, -0.53678566, -0.46028376)
+bones/9/scale = Vector3(1, 0.99919015, 0.9652096)
+bones/10/rotation = Quaternion(-0.6507544, -0.12351296, -0.14161761, 0.73566824)
+bones/11/rotation = Quaternion(0.020776208, -0.0031861998, 0.3761581, 0.92631704)
+bones/11/scale = Vector3(1, 0.9999999, 0.9999998)
+bones/12/rotation = Quaternion(-0.0008620913, -0.0015419757, -0.74074006, 0.6717894)
+
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=203986935]
+material_override = SubResource("StandardMaterial3D_tgse5")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=238734887]
+tree_root = SubResource("AnimationNodeBlendTree_d6w4w")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0

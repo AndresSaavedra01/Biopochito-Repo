@@ -1,21 +1,11 @@
 [gd_scene format=3 uid="uid://cxevtf5jt308"]
 
 [ext_resource type="Script" uid="uid://165aeubvy4vy" path="res://entities/enemy/enemy.gd" id="1_ksmh7"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11408"]
-albedo_color = Color(0.85882354, 0.4117647, 0.8745098, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_d6w4w"]
-material = SubResource("StandardMaterial3D_11408")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jc0kb"]
-albedo_color = Color(1, 0.29803923, 0.2901961, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_d6w4w"]
-material = SubResource("StandardMaterial3D_jc0kb")
-size = Vector3(0.49221802, 0.12817383, 0.39111328)
+[ext_resource type="PackedScene" uid="uid://dahowqvvqlmon" path="res://assets/models/enemy_model_test/enemy_model.tscn" id="2_im2q6"]
+[ext_resource type="Script" uid="uid://drqguwo23384i" path="res://components/movement_component/movement_component.gd" id="3_3fvr7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jc0kb"]
+radius = 0.5776367
 
 [node name="Enemy" type="CharacterBody3D" unique_id=869933675]
 collision_layer = 4
@@ -24,12 +14,17 @@ script = ExtResource("1_ksmh7")
 
 [node name="Body" type="Node3D" parent="." unique_id=2126690848]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=567326002]
-mesh = SubResource("CapsuleMesh_d6w4w")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=1256315178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034942627, 0.5953841, 0.37387824)
-mesh = SubResource("BoxMesh_d6w4w")
+[node name="enemy_model" parent="Body" unique_id=225531626 instance=ExtResource("2_im2q6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95490414, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=260807096]
 shape = SubResource("CapsuleShape3D_jc0kb")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=2075730085 node_paths=PackedStringArray("character", "visual_node")]
+script = ExtResource("3_3fvr7")
+character = NodePath("..")
+visual_node = NodePath("../Body")
+max_velocity = 5.0
+acceleration = 20.0
+deceleration = 20.0
+metadata/_custom_type_script = "uid://drqguwo23384i"
