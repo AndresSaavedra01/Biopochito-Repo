@@ -103,6 +103,7 @@ func move_in_direction(vector: Vector2, delta: float) -> void:
 	character.velocity.z = horizontal_velocity.z
 
 
+
 ## Aplica gravedad al personaje cuando se encuentra en el aire.
 ##
 ## Si el personaje no está en el suelo, reduce su velocidad vertical
@@ -122,7 +123,7 @@ func apply_gravity(delta: float) -> void:
 ## Comprueba que el personaje se encuentre en el suelo antes de aplicar
 ## la fuerza vertical definida en jump_force.
 func jump() -> void:
-	if character:
+	if character and character.is_on_floor():
 		character.velocity.y = jump_force
 
 

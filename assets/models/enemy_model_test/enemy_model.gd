@@ -12,3 +12,7 @@ func play_idle() -> void:
 
 func play_run() -> void:
 	state_machine.travel("run")
+
+func play_attack() -> void:
+	if !animation_tree.get("parameters/OneShot/active"):
+		animation_tree.set("parameters/OneShot/request", 1)

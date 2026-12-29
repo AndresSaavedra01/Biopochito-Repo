@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ph4ql5lu6w8g"]
+
+[node name="rampa" type="CSGPolygon3D" unique_id=1818515804]
+use_collision = true
+polygon = PackedVector2Array(0, 0, 0.0116523355, 0.37458614, 1, 0)
