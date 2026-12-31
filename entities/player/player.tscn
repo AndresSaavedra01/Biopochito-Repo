@@ -4,20 +4,31 @@
 [ext_resource type="Script" uid="uid://drqguwo23384i" path="res://components/movement_component/movement_component.gd" id="2_abrql"]
 [ext_resource type="PackedScene" uid="uid://0wm3trtxrpmm" path="res://assets/models/model_test/model_test.tscn" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://buwjwibiaqn6g" path="res://components/input_handler_component/input_handler_component.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://dv7kxorcb1smf" path="res://components/combat_components/health_component/health_component.gd" id="5_8fjmc"]
+[ext_resource type="Script" uid="uid://bk81mm6uxwsls" path="res://components/combat_components/hurtbox_component/hurtbox_component.gd" id="5_fkugw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jc0kb"]
+radius = 0.2607422
+height = 2.2419434
 
-[node name="Player" type="CharacterBody3D" unique_id=664285927 node_paths=PackedStringArray("move_component", "input_component") groups=["Player"]]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d6w4w"]
+radius = 0.30078125
+height = 2.3496094
+
+[node name="Player" type="CharacterBody3D" unique_id=664285927 node_paths=PackedStringArray("move_component", "input_component", "health_component") groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_symyc")
 move_component = NodePath("MovementComponent")
 input_component = NodePath("InputHandlerComponent")
+health_component = NodePath("HealthComponent")
 
 [node name="model_test" parent="." unique_id=236922981 instance=ExtResource("2_bls4j")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.38313684, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1644458842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123413086, 0)
 shape = SubResource("CapsuleShape3D_jc0kb")
+debug_color = Color(0.8586215, 0.41140202, 0.18631536, 1)
 
 [node name="InputHandlerComponent" type="Node" parent="." unique_id=506698664]
 script = ExtResource("2_sglur")
@@ -35,6 +46,19 @@ visual_node = NodePath("../model_test")
 dash_velocity = 25.0
 metadata/_custom_type_script = "uid://drqguwo23384i"
 
+[node name="HealthComponent" type="Node" parent="." unique_id=1869082717]
+script = ExtResource("5_8fjmc")
+metadata/_custom_type_script = "uid://dv7kxorcb1smf"
+
+[node name="HurtBoxComponent" type="Area3D" parent="." unique_id=587697160]
+script = ExtResource("5_fkugw")
+metadata/_custom_type_script = "uid://bk81mm6uxwsls"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxComponent" unique_id=519874149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17480469, 0)
+shape = SubResource("CapsuleShape3D_d6w4w")
+debug_color = Color(0.4638968, 0.4485278, 0.99145955, 0.41960785)
+
 [connection signal="aim_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_aim_pressed"]
 [connection signal="aim_released" from="InputHandlerComponent" to="." method="_on_input_handler_component_aim_released"]
 [connection signal="attack_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_attack_pressed"]
@@ -42,3 +66,5 @@ metadata/_custom_type_script = "uid://drqguwo23384i"
 [connection signal="jump_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_jump_pressed"]
 [connection signal="shoot_pressed" from="InputHandlerComponent" to="." method="_on_input_handler_component_shoot_pressed"]
 [connection signal="shoot_released" from="InputHandlerComponent" to="." method="_on_input_handler_component_shoot_released"]
+[connection signal="dead" from="HealthComponent" to="." method="_on_health_component_dead"]
+[connection signal="hurt" from="HurtBoxComponent" to="." method="_on_hurt_box_component_hurt"]

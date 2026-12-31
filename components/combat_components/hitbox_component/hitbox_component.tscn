@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dmpngyt60wio6"]
+
+[ext_resource type="Script" uid="uid://ebtc7h12xg5q" path="res://components/combat_components/hitbox_component/hitbox_component.gd" id="1_tjo8y"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d6w4w"]
+
+[node name="HitBoxComponent" type="Area3D" unique_id=323994578]
+script = ExtResource("1_tjo8y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=63066410]
+shape = SubResource("SphereShape3D_d6w4w")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ph4ql5lu6w8g"]
+
+[node name="Rampa" type="Node3D" unique_id=1362236823]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=279233560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0120408535, 0)
+use_collision = true
+radius = 0.8754883
+height = 0.39215088
+sides = 18
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=1095630572]
+transform = Transform3D(1, 0, 0, 0, 0.91354537, 0.4067366, 0, -0.4067366, 0.91354537, 0, 0.30828398, -0.16819127)
+operation = 2
+use_collision = true
+radius = 0.92041016
+height = 0.4949417
+sides = 18

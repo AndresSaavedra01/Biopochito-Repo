@@ -3,23 +3,25 @@
 [ext_resource type="Script" uid="uid://165aeubvy4vy" path="res://entities/enemy/enemy.gd" id="1_ksmh7"]
 [ext_resource type="PackedScene" uid="uid://dahowqvvqlmon" path="res://assets/models/enemy_model_test/enemy_model.tscn" id="2_im2q6"]
 [ext_resource type="Script" uid="uid://drqguwo23384i" path="res://components/movement_component/movement_component.gd" id="3_3fvr7"]
+[ext_resource type="Script" uid="uid://ebtc7h12xg5q" path="res://components/combat_components/hitbox_component/hitbox_component.gd" id="3_4wwj3"]
 [ext_resource type="Script" uid="uid://cpi3fgcgiys3m" path="res://components/enemy_ia_component/enemy_ia_component.gd" id="4_dt443"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_11408"]
 height = 4.6078033
 radius = 5.588867
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_jc0kb"]
-radius = 1.3677474
+[sub_resource type="SphereShape3D" id="SphereShape3D_d6w4w"]
+radius = 0.5356826
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jc0kb"]
 radius = 0.5776367
 
-[node name="Enemy" type="CharacterBody3D" unique_id=869933675 node_paths=PackedStringArray("enemy_ia")]
+[node name="Enemy" type="CharacterBody3D" unique_id=869933675 node_paths=PackedStringArray("enemy_ia", "hit_box")]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_ksmh7")
 enemy_ia = NodePath("EnemyIaComponent")
+hit_box = NodePath("Body/HitBoxComponent")
 
 [node name="Body" type="Node3D" parent="." unique_id=2126690848]
 
@@ -34,13 +36,13 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3995743, 0)
 shape = SubResource("CylinderShape3D_11408")
 
-[node name="AttackArea" type="Area3D" parent="Body" unique_id=1390861967]
-collision_layer = 0
-collision_mask = 2
+[node name="HitBoxComponent" type="Area3D" parent="Body" unique_id=1083152049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22207898, -0.687475)
+script = ExtResource("3_4wwj3")
+metadata/_custom_type_script = "uid://ebtc7h12xg5q"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/AttackArea" unique_id=826044878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16876411, -1.2412518)
-shape = SubResource("SphereShape3D_jc0kb")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/HitBoxComponent" unique_id=202506336]
+shape = SubResource("SphereShape3D_d6w4w")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=260807096]
 shape = SubResource("CapsuleShape3D_jc0kb")
@@ -61,6 +63,7 @@ nav_agent = NodePath("../NavigationAgent3D")
 metadata/_custom_type_script = "uid://cpi3fgcgiys3m"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=355457352]
+target_desired_distance = 1.5
 avoidance_enabled = true
 avoidance_layers = 4
 avoidance_mask = 4
@@ -68,7 +71,3 @@ debug_enabled = true
 debug_path_custom_color = Color(1, 1, 0.09019608, 1)
 
 [connection signal="body_entered" from="Body/AggroArea" to="." method="_on_area_3d_body_entered"]
-[connection signal="body_entered" from="Body/AttackArea" to="." method="_on_attack_area_body_entered"]
-[connection signal="body_exited" from="Body/AttackArea" to="." method="_on_attack_area_body_exited"]
-[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
-[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]

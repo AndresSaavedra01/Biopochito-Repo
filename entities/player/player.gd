@@ -21,9 +21,9 @@ extends CharacterBody3D
 
 @export var input_component: InputHandlerComponent
 
+@export var health_component: HealthComponent
 
 @export var camera_manager: CameraManager
-
 
 @onready var body: ModelTest = $model_test
 
@@ -106,3 +106,11 @@ func _on_input_handler_component_shoot_pressed() -> void:
 
 func _on_input_handler_component_shoot_released() -> void:
 	body.play_range_attack(false)
+
+
+func _on_hurt_box_component_hurt() -> void:
+	health_component.take_damage(10)
+
+
+func _on_health_component_dead() -> void:
+	queue_free()

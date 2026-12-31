@@ -55,9 +55,11 @@ var timer: Timer = Timer.new()
 ## Indica si el personaje está recibiendo una dirección de movimiento.
 var is_moving := false
 
+var is_jumping := false
 ## Indica si el personaje tiene permitido ejecutar un dash.
 var can_dash := true
 
+var can_move := true
 ## Almacena la velocidad horizontal actual del personaje.
 ## Se utiliza para calcular progresivamente la aceleración y desaceleración.
 var horizontal_velocity := Vector3.ZERO
@@ -85,7 +87,6 @@ func _ready() -> void:
 ## @param vector: Dirección de movimiento recibida mediante un Vector2.
 ## @param delta: Tiempo transcurrido desde el último frame.
 func move_in_direction(vector: Vector2, delta: float) -> void:
-	
 	var direction := Vector3(vector.x, 0.0, vector.y)
 	is_moving = direction != Vector3.ZERO
 	var target_velocity := Vector3.ZERO
